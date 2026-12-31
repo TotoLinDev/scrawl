@@ -1,0 +1,144 @@
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: min(100%, 29.5rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) 1.25rem max(1rem, env(safe-area-inset-bottom));
+}
+
+:global(body):has(.sheet) {
+  background: var(--rose);
+}
+
+.sheet h1 {
+  font-size: 2.75rem;
+  color: var(--blue);
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.terms {
+  margin: 0;
+}
+
+.terms dt {
+  font: 400 1.5rem/1.2 var(--display);
+}
+
+.terms dd {
+  margin: 0;
+}
+
+.terms dd + dt {
+  margin-top: 0.75rem;
+}
+
+.terms a {
+  color: inherit;
+}
+
+.questions {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.questions label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.questions input[type="checkbox"] {
+  flex: none;
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 0.6rem;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.questions input[type="checkbox"]:checked {
+  background: var(--blue)
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><path d="M7 15l5 5L21 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+}
+
+.questions input[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px var(--black);
+}
+
+.missing {
+  font-weight: 700;
+}
+
+.questions button {
+  margin-top: 0.5rem;
+}
+
+/* Takes the room that is left, down to nothing. */
+.tee {
+  position: relative;
+  flex: 1;
+}
+
+.tee img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  rotate: -5deg;
+}
+
+.without {
+  justify-self: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font: 600 1rem/1 var(--font-onest), system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.code {
+  width: 100%;
+  min-height: 4rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--white);
+  color: var(--black);
+  font: 400 1.5rem/1 var(--display);
+}
+
+/* Small phones. */
+@media (max-height: 600px) {
+  .sheet {
+    gap: 0.75rem;
+  }
+
+  .sheet h1 {
+    font-size: 1.9rem;
+  }
+
+  .sheet h1 br {
+    display: none;
+  }
+
+  .terms dd {
+    font-size: 0.9375rem;
+  }
+}

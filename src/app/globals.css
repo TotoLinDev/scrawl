@@ -1,0 +1,86 @@
+:root {
+  --sun: #ffd21f;
+  --coral: #ff4a17;
+  --rose: #ff8ac6;
+  --sky: #9cc8f5;
+  --blue: #1c2fe0;
+  --black: #111111;
+  --white: #ffffff;
+  --display: var(--font-bagel), system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sun);
+  color: var(--black);
+  font-family: var(--font-onest), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font: 400 2rem/0.95 var(--display);
+}
+
+/* Takes focus by script on a new screen, not by Tab, so a ring would only distract. */
+h1:focus {
+  outline: none;
+}
+
+button {
+  font: 400 1.25rem/1 var(--display);
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+.main,
+.second {
+  min-height: 3.5rem;
+  padding: 0 1rem;
+  border-radius: 1.75rem;
+  background: var(--black);
+  color: var(--white);
+}
+
+.second {
+  background: var(--white);
+  color: var(--black);
+}
+
+.main:disabled,
+.second:disabled {
+  background: rgb(17 17 17 / 0.16);
+  color: rgb(17 17 17 / 0.62);
+  cursor: default;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

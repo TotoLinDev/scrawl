@@ -1,0 +1,74 @@
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+
+.message {
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.note {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Hangs in front of the photo and sways while the picture is made. */
+.swing {
+  position: absolute;
+  bottom: 6%;
+  left: 12%;
+  width: 76%;
+  transform-origin: 50% -30%;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.35));
+  animation: swing 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+.sticker {
+  position: absolute;
+  translate: -50% -50%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sticker img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.3));
+}
+
+.sizes {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sizes button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swing {
+    animation: none;
+  }
+}
